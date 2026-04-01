@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resume Ranker AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Sans:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">AI hiring co-pilot</p>
+          <h1>Rank frontend candidates from resumes in minutes.</h1>
+          <p class="hero-text">
+            Upload one job description and 2 to 5 resumes. The app scores each candidate, ranks them,
+            and gives a short reason HR can use to shortlist interviews faster and more consistently.
+          </p>
+        </div>
+        <div class="hero-card glass">
+          <div class="metric">
+            <span>Supports</span>
+            <strong>PDF and TXT</strong>
+          </div>
+          <div class="metric">
+            <span>Comparison</span>
+            <strong>2-5 resumes</strong>
+          </div>
+          <div class="metric">
+            <span>Output</span>
+            <strong>Rank + reason</strong>
+          </div>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel glass form-panel">
+          <div class="section-head">
+            <h2>Hiring Input</h2>
+            <p>Paste the role details and upload resumes to compare.</p>
+          </div>
+
+          <form id="rank-form">
+            <label class="field">
+              <span>Job Description</span>
+              <div class="helper-actions">
+                <button id="sample-jd-btn" class="secondary-btn" type="button">Use Sample JD</button>
+                <button id="sample-data-btn" class="secondary-btn" type="button">Load Demo Resumes</button>
+                <button id="clear-files-btn" class="secondary-btn danger-btn" type="button">Clear Loaded Files</button>
+              </div>
+              <textarea
+                id="job-description"
+                placeholder="Paste the frontend developer job description here..."
+                required
+              ></textarea>
+            </label>
+
+            <label class="field">
+              <span>Resumes</span>
+              <div class="upload-box">
+                <input id="resume-files" type="file" accept=".pdf,.txt,.md" multiple />
+                <p>Choose 2 to 5 resume files</p>
+                <small>PDF and TXT supported right now.</small>
+              </div>
+            </label>
+
+            <div id="file-list" class="file-list"></div>
+            <p id="demo-note" class="demo-note"></p>
+
+            <button class="primary-btn" type="submit">Rank Candidates</button>
+          </form>
+        </section>
+
+        <section class="panel results-panel">
+          <div class="section-head">
+            <h2>Ranked Candidates</h2>
+            <p id="status-text">Upload files and run the ranking to see results.</p>
+          </div>
+
+          <div id="empty-state" class="empty-state glass">
+            <h3>Ready for shortlisting</h3>
+            <p>Your ranked candidate list will appear here with scores, fit summary, strengths, and gaps.</p>
+          </div>
+
+          <div id="results" class="results-grid"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/static/app.js?v=2"></script>
+  </body>
+</html>

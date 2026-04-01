@@ -1,0 +1,388 @@
+:root {
+  --bg: #f5efe5;
+  --bg-deep: #eadac2;
+  --ink: #182028;
+  --muted: #5c6773;
+  --card: rgba(255, 251, 246, 0.74);
+  --stroke: rgba(24, 32, 40, 0.1);
+  --accent: #d66c42;
+  --accent-strong: #a64622;
+  --teal: #1f7a72;
+  --shadow: 0 25px 80px rgba(58, 41, 27, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "DM Sans", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(214, 108, 66, 0.24), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(31, 122, 114, 0.18), transparent 24%),
+    linear-gradient(135deg, var(--bg), var(--bg-deep));
+}
+
+.page-shell {
+  width: min(1200px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0 48px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 24px;
+  align-items: stretch;
+  margin-bottom: 28px;
+}
+
+.hero-copy h1,
+.section-head h2,
+.candidate-card h3 {
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.78rem;
+  color: var(--accent-strong);
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.hero-copy h1 {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 0.95;
+  margin: 0 0 16px;
+  max-width: 10ch;
+}
+
+.hero-text {
+  max-width: 56ch;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.glass {
+  background: var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.hero-card,
+.panel,
+.empty-state,
+.candidate-card {
+  border-radius: 28px;
+}
+
+.hero-card {
+  padding: 24px;
+  display: grid;
+  gap: 16px;
+}
+
+.metric {
+  background: rgba(255, 255, 255, 0.56);
+  border: 1px solid var(--stroke);
+  border-radius: 20px;
+  padding: 18px;
+}
+
+.metric span {
+  display: block;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.metric strong {
+  font-size: 1.35rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 420px) 1fr;
+  gap: 24px;
+}
+
+.panel {
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.section-head h2 {
+  margin: 0 0 8px;
+  font-size: 1.55rem;
+}
+
+.section-head p {
+  margin: 0 0 18px;
+  color: var(--muted);
+}
+
+.field {
+  display: block;
+  margin-bottom: 18px;
+}
+
+.field span {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.helper-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+textarea,
+input[type="file"] {
+  width: 100%;
+  font: inherit;
+}
+
+textarea {
+  min-height: 240px;
+  resize: vertical;
+  border-radius: 22px;
+  border: 1px solid var(--stroke);
+  background: rgba(255, 255, 255, 0.7);
+  padding: 18px;
+  color: var(--ink);
+}
+
+.upload-box {
+  padding: 18px;
+  border-radius: 22px;
+  border: 1px dashed rgba(24, 32, 40, 0.2);
+  background: rgba(255, 255, 255, 0.58);
+}
+
+.upload-box p,
+.upload-box small {
+  display: block;
+  margin: 12px 0 0;
+  color: var(--muted);
+}
+
+.file-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.file-pill {
+  padding: 10px 14px;
+  background: rgba(214, 108, 66, 0.12);
+  color: var(--accent-strong);
+  border-radius: 999px;
+  border: 1px solid rgba(214, 108, 66, 0.2);
+  font-size: 0.92rem;
+}
+
+.demo-note {
+  min-height: 22px;
+  margin: 2px 0 18px;
+  color: var(--teal);
+  font-size: 0.95rem;
+}
+
+.primary-btn {
+  width: 100%;
+  border: 0;
+  border-radius: 18px;
+  padding: 16px 18px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+  box-shadow: 0 12px 30px rgba(166, 70, 34, 0.28);
+}
+
+.secondary-btn {
+  border: 1px solid rgba(24, 32, 40, 0.12);
+  border-radius: 999px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.danger-btn {
+  background: rgba(166, 70, 34, 0.1);
+  color: var(--accent-strong);
+  border-color: rgba(166, 70, 34, 0.18);
+}
+
+.primary-btn:hover {
+  transform: translateY(-1px);
+}
+
+.primary-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.results-panel {
+  min-height: 560px;
+}
+
+.empty-state {
+  padding: 26px;
+  border: 1px dashed rgba(24, 32, 40, 0.14);
+}
+
+.empty-state h3 {
+  margin-top: 0;
+  font-size: 1.3rem;
+}
+
+.results-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.candidate-card {
+  padding: 22px;
+  background: rgba(255, 252, 248, 0.86);
+  border: 1px solid rgba(24, 32, 40, 0.08);
+  box-shadow: 0 12px 36px rgba(53, 46, 37, 0.1);
+  animation: slideUp 360ms ease both;
+}
+
+.candidate-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.candidate-top h3 {
+  margin: 0 0 6px;
+  font-size: 1.2rem;
+}
+
+.rank-chip,
+.score-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-weight: 700;
+}
+
+.rank-chip {
+  background: rgba(31, 122, 114, 0.14);
+  color: var(--teal);
+}
+
+.score-chip {
+  background: rgba(214, 108, 66, 0.14);
+  color: var(--accent-strong);
+}
+
+.candidate-card p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.tag {
+  padding: 8px 10px;
+  font-size: 0.88rem;
+  border-radius: 999px;
+  background: rgba(24, 32, 40, 0.06);
+}
+
+.tag.positive {
+  background: rgba(31, 122, 114, 0.14);
+  color: var(--teal);
+}
+
+.tag.negative {
+  background: rgba(166, 70, 34, 0.11);
+  color: var(--accent-strong);
+}
+
+.breakdown {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.breakdown-card {
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(24, 32, 40, 0.08);
+}
+
+.breakdown-card span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.82rem;
+  margin-bottom: 6px;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 920px) {
+  .hero,
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-copy h1 {
+    max-width: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-shell {
+    width: min(100% - 20px, 1000px);
+    padding-top: 20px;
+  }
+
+  .panel,
+  .hero-card,
+  .candidate-card,
+  .empty-state {
+    border-radius: 22px;
+  }
+
+  .breakdown {
+    grid-template-columns: 1fr;
+  }
+}
