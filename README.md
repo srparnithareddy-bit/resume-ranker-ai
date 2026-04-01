@@ -39,7 +39,7 @@ $env:OPENAI_API_KEY="your_api_key_here"
 python -m uvicorn app.main:app --reload
 ```
 
-6. Open `http://127.0.0.1:8000`
+6. Open https://resume-ranker-ai-5pof.onrender.com
 
 ## How To Use
 
